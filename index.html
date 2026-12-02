@@ -117,6 +117,18 @@ h2{font-size:11px; letter-spacing:.34em; color:var(--dusk); font-weight:400;
 .maps a:hover{border-color:var(--dusk); color:var(--dusk)}
 .maps a:focus-visible{outline:2px solid var(--dusk); outline-offset:2px}
 
+/* ── 마음 전할 곳 ──
+   계좌는 눈에 먼저 들어오면 안 된다. 주소 상자와 같은 모양을 쓰되
+   안내문을 앞에 두어 '찾는 사람만 보는' 자리로 만든다. */
+.gift-note{font-size:13.5px; color:var(--ink-3); line-height:2.1; margin:0 0 24px;
+  word-break:keep-all}
+.gift{background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:20px 18px 16px; text-align:center}
+.gift .bank{font-size:12px; color:var(--ink-3); letter-spacing:.14em; margin-bottom:8px}
+.gift .no{font-size:18px; color:var(--ink); letter-spacing:.04em;
+  font-variant-numeric:tabular-nums}
+.gift .who{font-size:12.5px; color:var(--ink-3); margin-top:7px}
+
 /* ── 마무리 ── */
 .closing{padding-block:72px 0; text-align:center}
 .closing p{font-family:var(--serif); font-size:15px; color:var(--ink-3); line-height:2.4; margin:0;
@@ -190,11 +202,28 @@ h2{font-size:11px; letter-spacing:.34em; color:var(--dusk); font-weight:400;
   <div class="addr">
     <div class="a" id="addr">경기도 성남시 분당구 백현로 26</div>
     <div class="z">우편번호 13553</div>
-    <button class="copy" id="copyAddr">주소 복사하기</button>
+    <button class="copy" data-copy="addr" data-msg="주소를 복사했습니다">주소 복사하기</button>
     <div class="maps">
       <a href="https://map.naver.com/p/search/%EB%8D%94%EB%B8%94%ED%8A%B8%EB%A6%AC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EC%84%9C%EC%9A%B8%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">네이버 지도</a>
       <a href="https://map.kakao.com/?q=%EB%8D%94%EB%B8%94%ED%8A%B8%EB%A6%AC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EC%84%9C%EC%9A%B8%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">카카오맵</a>
     </div>
+  </div>
+</section>
+
+<div class="sep"><i></i><span></span><i></i></div>
+
+<section>
+  <h2>마음 전할 곳</h2>
+  <p class="gift-note">
+    두 사람의 계좌를 하나로 모았습니다.<br>
+    걸음이 어려우신 분들만 살펴봐 주세요.
+  </p>
+  <div class="gift">
+    <div class="bank">우리은행</div>
+    <div class="no" id="acct">189-07-118927</div>
+    <div class="who">예금주 기서철</div>
+    <button class="copy" data-copy="acct" data-digits
+            data-msg="계좌번호를 복사했습니다">계좌번호 복사하기</button>
   </div>
 </section>
 
@@ -231,19 +260,27 @@ h2{font-size:11px; letter-spacing:.34em; color:var(--dusk); font-weight:400;
     toast.textContent = msg; toast.classList.add('on');
     clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
   }
-  function selectAddr(){
-    var node = document.getElementById('addr');
+  /* 복사 — 주소와 계좌가 같은 코드를 쓴다. data-copy 가 가리키는 요소의 글자를 가져간다.
+     data-digits 가 붙으면 숫자만 남긴다: 은행 앱에 하이픈째 붙여넣으면 거부하는 곳이 있다.
+     clipboard 가 막힌 환경(구형 브라우저·비보안 맥락)에서는 글자를 선택만 해 준다. */
+  function fallbackSelect(node){
     var r = document.createRange(); r.selectNodeContents(node);
-    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-    show('주소를 길게 눌러 복사하세요');
+    var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    show('길게 눌러 복사하세요');
   }
-  document.getElementById('copyAddr').addEventListener('click', function(){
-    var text = document.getElementById('addr').textContent.trim();
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text)
-        .then(function(){ show('주소를 복사했습니다'); })
-        .catch(selectAddr);
-    } else { selectAddr(); }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var node = document.getElementById(btn.getAttribute('data-copy'));
+      if (!node) return;
+      var text = node.textContent.trim();
+      if (btn.hasAttribute('data-digits')) text = text.replace(/[^0-9]/g, '');
+      var msg = btn.getAttribute('data-msg') || '복사했습니다';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(function(){ show(msg); })
+          .catch(function(){ fallbackSelect(node); });
+      } else { fallbackSelect(node); }
+    });
   });
 })();
 </script>
