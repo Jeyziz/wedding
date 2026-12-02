@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>기서철 · 신혜승 결혼합니다</title>
+<meta name="description" content="2026년 12월 27일 일요일 오후 6시 · 더블트리 바이 힐튼 서울 판교 21층">
+
+<!-- 조용한 가족 예식 — 검색에 뜨지 않게 한다 -->
+<meta name="robots" content="noindex, nofollow">
+
+<!-- 카카오톡·메시지 링크 미리보기 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="기서철 · 신혜승 청첩장">
+<meta property="og:title" content="기서철 · 신혜승 결혼합니다">
+<meta property="og:description" content="2026년 12월 27일 일요일 오후 6시 · 더블트리 바이 힐튼 서울 판교 21층">
+<meta property="og:url" content="https://jeyziz.github.io/wedding/">
+<meta property="og:image" content="https://jeyziz.github.io/wedding/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#F7F8FA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400&display=swap">
+
+<style>
+/* 레이아웃: 모바일 한 단(최대 440px). 표지 · 인사말 · 달력 · 주소 넷뿐이라
+   장식 대신 여백으로 호흡을 만든다. 12월 저녁 예식 — 겨울 해질녘의 차가운 종이빛,
+   강조는 낮은 채도의 청회색 하나. 단일 테마. */
+:root{
+  --paper:#F7F8FA;
+  --paper-2:#EFF1F4;
+  --ink:#1F2730;
+  --ink-2:#4A5560;
+  --ink-3:#7E8893;
+  --line:#DFE3E8;
+  --dusk:#5C7184;
+  --dusk-soft:#E7ECF1;
+  --serif:"Gowun Batang", serif;
+  --sans:"Noto Sans KR", -apple-system, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+/* 표지 그라데이션은 body 배경으로 그린다. 가짜 요소에 -50vw 를 주면
+   문서 폭이 화면보다 넓어져 좁은 기기에서 오른쪽이 잘린다. */
+body{background-color:var(--paper);
+  background-image:linear-gradient(180deg, var(--dusk-soft) 0, rgba(231,236,241,0) 420px);
+  background-repeat:no-repeat;
+  color:var(--ink); font-family:var(--sans); overflow-x:hidden;
+  font-size:15px; line-height:1.9; font-weight:300; -webkit-text-size-adjust:100%}
+.wrap{max-width:440px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 96px}
+
+/* ── 표지 ── */
+.cover{text-align:center; padding-block:96px 72px}
+.invite-label{font-size:11px; letter-spacing:.44em; color:var(--dusk); font-weight:400;
+  text-indent:.44em; margin:0 0 52px}
+.names{font-family:var(--serif); font-weight:400; font-size:clamp(32px,9vw,40px);
+  line-height:1.5; color:var(--ink); margin:0; letter-spacing:.02em}
+.names .amp{display:block; font-size:13px; color:var(--dusk); margin:18px 0;
+  letter-spacing:.32em; font-family:var(--sans); font-weight:300}
+.when{margin-top:52px; font-family:var(--serif); font-size:17px; color:var(--ink-2); line-height:2.1}
+.when .d{font-size:21px; color:var(--ink); letter-spacing:.03em}
+.where{margin-top:10px; font-size:13.5px; color:var(--ink-3); letter-spacing:.02em}
+.dday{margin-top:40px; display:inline-block; font-size:11.5px; letter-spacing:.14em;
+  color:var(--dusk); border:1px solid var(--line); border-radius:999px; padding:8px 20px;
+  background:#fff}
+
+/* ── 구분 ── */
+.sep{display:flex; align-items:center; justify-content:center; gap:16px; padding-block:60px}
+.sep i{display:block; width:52px; height:1px; background:var(--line)}
+.sep span{width:4px; height:4px; border-radius:50%; background:var(--dusk); opacity:.45}
+
+/* ── 섹션 ── */
+section{text-align:center}
+h2{font-size:11px; letter-spacing:.34em; color:var(--dusk); font-weight:400;
+  text-indent:.34em; margin:0 0 32px}
+.greet{font-family:var(--serif); font-size:16px; line-height:2.6; color:var(--ink-2);
+  margin:0; word-break:keep-all}
+.greet b{font-weight:400; color:var(--ink)}
+
+/* ── 달력 ── */
+.cal{margin:0 auto; border-collapse:collapse; font-size:14px; width:100%; max-width:324px;
+  font-variant-numeric:tabular-nums}
+.cal th{font-size:11px; font-weight:400; color:var(--ink-3); padding-bottom:16px; letter-spacing:.1em}
+.cal td{padding:10px 0; color:var(--ink-2); font-weight:300}
+.cal th.sun, .cal td.sun{color:#A8656A}
+.cal td.mark{position:relative; color:#fff; font-weight:400}
+.cal td.mark span{position:relative; z-index:1}
+.cal td.mark::before{content:""; position:absolute; left:50%; top:50%; width:34px; height:34px;
+  transform:translate(-50%,-50%); border-radius:50%; background:var(--dusk)}
+.cal-note{margin-top:26px; font-size:14px; color:var(--ink-2); font-family:var(--serif)}
+
+/* ── 오시는 길 ── */
+.venue{font-family:var(--serif); font-size:19px; color:var(--ink); margin:0 0 8px}
+/* 층수는 주소만큼 자주 되묻는 정보다. 호텔 이름 바로 아래 한 줄로 둔다. */
+.floor{font-size:13.5px; color:var(--dusk); letter-spacing:.06em; margin:0 0 26px}
+.addr{background:#fff; border:1px solid var(--line); border-radius:10px;
+  padding:20px 18px 16px; text-align:center}
+.addr .a{font-size:15px; color:var(--ink); line-height:1.75; word-break:keep-all}
+.addr .z{font-size:12.5px; color:var(--ink-3); margin-top:5px}
+.copy{margin-top:18px; width:100%; font:inherit; font-size:13px; font-weight:400;
+  background:var(--paper-2); color:var(--ink-2); border:1px solid var(--line);
+  border-radius:7px; padding:11px; cursor:pointer; letter-spacing:.04em}
+.copy:hover{background:var(--dusk-soft); border-color:var(--dusk); color:var(--dusk)}
+.copy:focus-visible{outline:2px solid var(--dusk); outline-offset:2px}
+.maps{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:10px}
+.maps a{text-align:center; padding:13px 8px; font-size:13px; text-decoration:none;
+  color:var(--ink-2); background:#fff; border:1px solid var(--line); border-radius:8px;
+  letter-spacing:.02em}
+.maps a:hover{border-color:var(--dusk); color:var(--dusk)}
+.maps a:focus-visible{outline:2px solid var(--dusk); outline-offset:2px}
+
+/* ── 마무리 ── */
+.closing{padding-block:72px 0; text-align:center}
+.closing p{font-family:var(--serif); font-size:15px; color:var(--ink-3); line-height:2.4; margin:0;
+  word-break:keep-all}
+.foot{margin-top:46px; font-size:12px; color:var(--ink-3); letter-spacing:.1em}
+
+.toast{position:fixed; left:50%; bottom:34px; transform:translateX(-50%) translateY(10px);
+  background:var(--ink); color:var(--paper); font-size:13px; padding:10px 20px; border-radius:999px;
+  opacity:0; transition:opacity .22s, transform .22s; pointer-events:none; z-index:40}
+.toast.on{opacity:1; transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+
+<header class="cover">
+  <p class="invite-label">INVITATION</p>
+  <h1 class="names">기서철<span class="amp">그리고</span>신혜승</h1>
+  <div class="when">
+    <div class="d">2026년 12월 27일 일요일</div>
+    <div>오후 6시</div>
+  </div>
+  <div class="where">더블트리 바이 힐튼 서울 판교 21층</div>
+  <div class="dday" id="dday"></div>
+</header>
+
+<div class="sep"><i></i><span></span><i></i></div>
+
+<section>
+  <h2>초대합니다</h2>
+  <p class="greet">
+    한 해가 저무는 저녁,<br>
+    조용한 자리를 마련했습니다.<br>
+    오래 곁을 지켜봐 주신 분들과<br>
+    함께 식사를 나누고 싶습니다.<br><br>
+    <b>기서철</b>과 <b>신혜승</b>,<br>
+    두 사람이 나란히 걷는 첫날에<br>
+    귀한 걸음 해 주시면 감사하겠습니다.
+  </p>
+</section>
+
+<div class="sep"><i></i><span></span><i></i></div>
+
+<section>
+  <h2>2026년 12월</h2>
+  <table class="cal">
+    <thead><tr>
+      <th class="sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th>
+    </tr></thead>
+    <tbody>
+      <tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+      <tr><td class="sun">6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><td class="sun">13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+      <tr><td class="sun">20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+      <tr><td class="mark"><span>27</span></td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="cal-note">12월 27일 일요일 오후 6시</p>
+</section>
+
+<div class="sep"><i></i><span></span><i></i></div>
+
+<section>
+  <h2>오시는 길</h2>
+  <p class="venue">더블트리 바이 힐튼 서울 판교</p>
+  <p class="floor">21층 연회장</p>
+  <div class="addr">
+    <div class="a" id="addr">경기도 성남시 분당구 백현로 26</div>
+    <div class="z">우편번호 13553</div>
+    <button class="copy" id="copyAddr">주소 복사하기</button>
+    <div class="maps">
+      <a href="https://map.naver.com/p/search/%EB%8D%94%EB%B8%94%ED%8A%B8%EB%A6%AC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EC%84%9C%EC%9A%B8%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">네이버 지도</a>
+      <a href="https://map.kakao.com/?q=%EB%8D%94%EB%B8%94%ED%8A%B8%EB%A6%AC%20%EB%B0%94%EC%9D%B4%20%ED%9E%90%ED%8A%BC%20%EC%84%9C%EC%9A%B8%20%ED%8C%90%EA%B5%90" target="_blank" rel="noopener">카카오맵</a>
+    </div>
+  </div>
+</section>
+
+<div class="closing">
+  <p>
+    찾아와 주시는 마음<br>
+    오래 기억하겠습니다.
+  </p>
+  <div class="foot">기서철 · 신혜승</div>
+</div>
+
+</div>
+
+<div class="toast" id="toast">주소를 복사했습니다</div>
+
+<script>
+(function(){
+  /* D-day — 한국 시각의 '달력 날짜'끼리 비교한다.
+     타임스탬프 차이를 쓰면 숫자가 자정이 아니라 예식 시각에 바뀌고,
+     당일 낮에 D-1 이 뜬다. 보는 사람의 기기 시간대와 무관하게 KST 기준으로 센다. */
+  var el = document.getElementById('dday');
+  var now = new Date();
+  var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  var today   = Date.UTC(kst.getFullYear(), kst.getMonth(), kst.getDate());
+  var wedding = Date.UTC(2026, 11, 27);
+  var days = Math.round((wedding - today) / 86400000);
+  if (days > 0)        el.textContent = '결혼식까지  D - ' + days;
+  else if (days === 0) el.textContent = '오늘입니다';
+  else                 el.textContent = '2026. 12. 27';
+
+  /* 주소 복사 */
+  var toast = document.getElementById('toast'), t;
+  function show(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1800);
+  }
+  function selectAddr(){
+    var node = document.getElementById('addr');
+    var r = document.createRange(); r.selectNodeContents(node);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    show('주소를 길게 눌러 복사하세요');
+  }
+  document.getElementById('copyAddr').addEventListener('click', function(){
+    var text = document.getElementById('addr').textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text)
+        .then(function(){ show('주소를 복사했습니다'); })
+        .catch(selectAddr);
+    } else { selectAddr(); }
+  });
+})();
+</script>
+
+</body>
+</html>
