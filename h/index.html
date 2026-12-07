@@ -73,6 +73,14 @@ body{background-color:var(--paper);
   color:var(--dusk); border:1px solid var(--line); border-radius:999px; padding:8px 20px;
   background:#fff}
 
+/* ── 사진 ──
+   따뜻한 종이빛 그림이다. 차가운 바탕과 바로 맞닿으면 둘 다 탁해 보인다.
+   흰 액자를 한 겹 두르고 아주 옅게 띄워 '놓여 있는 그림'으로 만든다.
+   img 에 width·height 를 적어 둔다 — 없으면 그림이 늦게 뜰 때 아래 글이 밀린다. */
+.photo{margin:8px 0 0; padding:10px; background:#fff; border:1px solid var(--line);
+  border-radius:12px; box-shadow:0 1px 3px rgba(31,39,48,.05)}
+.photo img{display:block; width:100%; height:auto; border-radius:4px}
+
 /* ── 구분 ── */
 .sep{display:flex; align-items:center; justify-content:center; gap:16px; padding-block:60px}
 .sep i{display:block; width:52px; height:1px; background:var(--line)}
@@ -159,6 +167,11 @@ h2{font-size:11px; letter-spacing:.34em; color:var(--dusk); font-weight:400;
   <div class="where">더블트리 바이 힐튼 서울 판교 21층</div>
   <div class="dday" id="dday"></div>
 </header>
+
+<figure class="photo">
+  <img src="/사진.jpg" width="1000" height="1275"
+       alt="기서철과 신혜승" loading="lazy" decoding="async">
+</figure>
 
 <div class="sep"><i></i><span></span><i></i></div>
 
